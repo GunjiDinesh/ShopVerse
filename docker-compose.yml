@@ -1,0 +1,11 @@
+services:
+  shop:
+    build: .
+    ports: ["5000:5000"]
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET (32+ random chars) in your shell or a .env next to this file}
+      CLIENT_URL: http://localhost:5000
+      # SMTP_HOST: smtp.example.com
+    volumes: ["shop-data:/data"]
+volumes:
+  shop-data:
